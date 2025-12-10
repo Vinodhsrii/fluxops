@@ -1,0 +1,26 @@
+apiVersion: fluxops.io/v1alpha1
+kind: FLTopology
+metadata:
+  name: example-50-node
+spec:
+  server:
+    count: 1
+    resources:
+      cpu: "8"
+      memory: "32Gi"
+  aggregators:
+    count: 4
+    resources:
+      cpu: "4"
+      memory: "16Gi"
+  clients:
+    count: 50
+    resources:
+      cpu: "2"
+      memory: "4Gi"
+  networking:
+    mesh: true
+    crossCloud: true
+  training:
+    rounds: 100
+    algorithm: FedAvg

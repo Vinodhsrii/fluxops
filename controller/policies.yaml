@@ -1,0 +1,10 @@
+training:
+  max_straggler_ratio: 0.3
+  max_stalled_rounds: 3
+
+scaling:
+  aggregator_cpu_threshold: 0.75
+  client_cpu_threshold: 0.85
+
+drift:
+  reconcile_interval_seconds: 60

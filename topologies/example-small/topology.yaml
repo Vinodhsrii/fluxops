@@ -1,0 +1,25 @@
+apiVersion: fluxops.io/v1alpha1
+kind: FLTopology
+metadata:
+  name: example-small
+spec:
+  server:
+    count: 1
+    resources:
+      cpu: "2"
+      memory: "4Gi"
+  aggregators:
+    count: 1
+    resources:
+      cpu: "2"
+      memory: "4Gi"
+  clients:
+    count: 4
+    resources:
+      cpu: "1"
+      memory: "2Gi"
+  networking:
+    mesh: false
+  training:
+    rounds: 10
+    algorithm: FedAvg

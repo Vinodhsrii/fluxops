@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fl-aggregator
+  namespace: fluxops-system
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fl-aggregator
+  template:
+    metadata:
+      labels:
+        app: fl-aggregator
+    spec:
+      containers:
+      - name: fl-aggregator
+        image: ghcr.io/example/fluxops-fl-aggregator:latest
+        ports:
+        - containerPort: 8081
+        env:
+        - name: ROLE
+          value: "aggregator"
